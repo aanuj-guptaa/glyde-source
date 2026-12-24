@@ -26,8 +26,7 @@ APP="build/$APP_NAME.app"
 DMG="$OUT/$APP_NAME.dmg"
 STAGE=$(mktemp -d)
 ditto "$APP" "$STAGE/$APP_NAME.app"
-ln -s /Applications "$STAGE/Applications"
-if [[ "$SIGN_IDENTITY" == "-" ]]; then
+if [[ "$SIGN_IDENTITY" == "-" && "${OPEN_NOTE:-no}" == "yes" ]]; then
   cat > "$STAGE/How to open $APP_NAME.txt" <<TXT
 How to open $APP_NAME the first time
 
@@ -45,8 +44,17 @@ Needs a Mac with Apple silicon and macOS 14 Sonoma or later.
 Version $VERSION
 TXT
 fi
+# The window people see when they open the download: big icons and an arrow to Applications.
+# dmgbuild writes the layout itself (no Finder scripting); it lives in build/tools.
+if [[ ! -x build/tools/bin/dmgbuild ]]; then
+  python3 -m venv build/tools && build/tools/bin/pip install -q dmgbuild
+fi
+NOTE=""
+[[ -f "$STAGE/How to open $APP_NAME.txt" ]] && NOTE="$STAGE/How to open $APP_NAME.txt"
 rm -f "$DMG"
-hdiutil create -volname "$APP_NAME" -srcfolder "$STAGE" -fs HFS+ -format UDZO -ov "$DMG" >/dev/null
+build/tools/bin/dmgbuild -s Resources/dmg-settings.py \
+  -D app_path="$STAGE/$APP_NAME.app" -D note_path="$NOTE" -D background=Resources/dmg-background.tiff \
+  "$APP_NAME" "$DMG" >/dev/null
 rm -rf "$STAGE"
 
 # Apple's notarization check, once SIGN_IDENTITY is a Developer ID.
@@ -69,6 +77,6 @@ echo "Made $DMG ($(du -h "$DMG" | cut -f1 | xargs), version $VERSION)"
 
 if [[ "${1:-}" == "--publish" ]]; then
   gh release create "v$VERSION" "$DMG" --repo "$GITHUB_REPO" --title "$APP_NAME $VERSION" \
-    --notes "Download $APP_NAME.dmg below. Needs a Mac with Apple silicon and macOS 14 or later. The first time, see \"How to open $APP_NAME\" inside the download."
+    --notes "Download $APP_NAME.dmg below. Needs a Mac with Apple silicon and macOS 14 or later. The first time, see the steps on the website."
   echo "Published: https://github.com/$GITHUB_REPO/releases/tag/v$VERSION"
 fi

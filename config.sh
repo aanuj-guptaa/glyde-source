@@ -21,3 +21,4 @@ SIGN_IDENTITY="-"
 # For Apple's notarization check: the profile saved with
 #   xcrun notarytool store-credentials glyde-notary --apple-id YOU@EXAMPLE.COM --team-id TEAMID
 NOTARY_PROFILE="glyde-notary"
+OPEN_NOTE="no"   # "yes" puts a "How to open" note in the download
