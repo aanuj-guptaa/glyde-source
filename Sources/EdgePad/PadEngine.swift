@@ -135,8 +135,13 @@ final class PadEngine {
     /// Turns the pad off if the hold key isn't actually down (a key-up the event tap missed).
     func recheckHoldKey() {
         guard state.active else { return }
-        let flags = CGEventSource.flagsState(.combinedSessionState)
-        if !flags.contains(store.general.holdKey.modifierFlag) { setActive(false) }
+        // Ask the keyboard itself, not the session: the session's modifier flags change whenever
+        // Glyde sends its own events (a scroll or ⌃⇥ carries no ⌘), which used to switch the pad
+        // off a moment into scrolling or switching tabs.
+        let key = store.general.holdKey
+        let held = CGEventSource.keyState(.hidSystemState, key: CGKeyCode(key.keyCode))
+            || key.isDown(in: CGEventSource.flagsState(.hidSystemState))
+        if !held { setActive(false) }
     }
 
     // MARK: Questions from the event tap
