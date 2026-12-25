@@ -63,14 +63,23 @@ final class Input {
         switch type {
         case .tapDisabledByTimeout, .tapDisabledByUserInput:
             if let tap { CGEvent.tapEnable(tap: tap, enable: true) }
+            NSLog("Glyde: event tap was paused by macOS (%d)", type.rawValue)
             // A key-up may have been missed while the tap was off.
             engine.recheckHoldKey()
             return Unmanaged.passUnretained(event)
 
         case .flagsChanged:
             let key = engine.store.general.holdKey
+            if event.getIntegerValueField(.eventSourceUserData) != KeyCombo.marker {
+                SystemControls.heldKeysMuddled = false   // a real modifier change: the record is right again
+            }
             if event.getIntegerValueField(.keyboardEventKeycode) == key.keyCode {
-                engine.setActive(key.isDown(in: event.flags))
+                let down = key.isDown(in: event.flags)
+                if !down, engine.state.active {
+                    NSLog("Glyde: pad off (key released; flags 0x%llx, from Glyde: %d)", event.flags.rawValue,
+                          event.getIntegerValueField(.eventSourceUserData) == KeyCombo.marker ? 1 : 0)
+                }
+                engine.setActive(down)
             }
             return Unmanaged.passUnretained(event)
 
@@ -83,6 +92,7 @@ final class Input {
             // Holding the key and typing another one (⌘C with Right ⌘, say) is a normal shortcut:
             // put the pad away. Keys Glyde presses itself are marked and don't count.
             if engine.state.active, event.getIntegerValueField(.eventSourceUserData) != KeyCombo.marker {
+                NSLog("Glyde: pad off (another key pressed: %lld)", event.getIntegerValueField(.keyboardEventKeycode))
                 engine.setActive(false)
             }
             return Unmanaged.passUnretained(event)

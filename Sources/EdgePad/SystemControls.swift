@@ -4,6 +4,10 @@ import AudioToolbox
 
 /// Volume, screen brightness and media keys.
 enum SystemControls {
+    /// True after Glyde sends a scroll or key event of its own: those carry their own modifier flags,
+    /// so macOS's record of which keys are held can't be trusted until a real modifier key changes.
+    static var heldKeysMuddled = false
+
 
     // MARK: Volume (CoreAudio, default output device)
 
@@ -149,6 +153,7 @@ enum SystemControls {
               let event = CGEvent(scrollWheelEvent2Source: nil, units: .pixel, wheelCount: 1,
                                   wheel1: pixels, wheel2: 0, wheel3: 0) else { return }
         event.flags = []   // so the held key doesn't turn the scroll into a zoom
+        heldKeysMuddled = true
         event.post(tap: .cghidEventTap)
     }
 

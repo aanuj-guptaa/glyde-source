@@ -128,6 +128,7 @@ struct KeyCombo: Codable, Hashable {
 
     func press() {
         guard isSet else { return }
+        SystemControls.heldKeysMuddled = true
         let source = CGEventSource(stateID: .hidSystemState)
         for down in [true, false] {
             let event = CGEvent(keyboardEventSource: source, virtualKey: keyCode, keyDown: down)
