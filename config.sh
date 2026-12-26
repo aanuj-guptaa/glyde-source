@@ -1,8 +1,8 @@
 # Everything about the app's identity, in one place. build.sh and release.sh read this file.
 
 APP_NAME="Glyde"                 # shown in the menu bar, Finder, System Settings
-VERSION="0.9.1"                  # the version people see; raise it for every release
-BUILD="2"                        # a whole number; must go up by at least 1 for every release
+VERSION="0.9.2"                  # the version people see; raise it for every release
+BUILD="3"                        # a whole number; must go up by at least 1 for every release
 
 # Where people get it. The download is the newest GitHub release of this repository.
 GITHUB_REPO="aanuj-guptaa/glyde"
