@@ -51,8 +51,8 @@ enum Templates {
         ("com.spotify.client", "Spotify"),
     ].map { id, name in
         Template(bundleID: id, name: name, category: "Music",
-                 blurb: "Song controls along the top, brightness and volume on the edges.",
-                 left: .brightness, right: .volume,
+                 blurb: "Song controls along the top, volume and brightness on the edges.",
+                 left: .volume, right: .brightness,
                  buttons: [.previousTrack, .playPause, .nextTrack, .mute])
     }
 
@@ -61,12 +61,12 @@ enum Templates {
     private static let calls: [Template] = [
         Template(bundleID: "us.zoom.xos", name: "Zoom", category: "Calls",
                  blurb: "Microphone, camera, screen sharing and raise hand, without finding the buttons.",
-                 left: .brightness, right: .volume,
+                 left: .volume, right: .brightness,
                  buttons: [key("Microphone", 0, "⇧⌘"), key("Camera", 9, "⇧⌘"),
                            key("Share Screen", 1, "⇧⌘"), key("Raise Hand", 16, "⌥")]),
         Template(bundleID: "com.microsoft.teams2", name: "Microsoft Teams", category: "Calls",
                  blurb: "Microphone, camera, screen sharing and raise hand, without finding the buttons.",
-                 left: .brightness, right: .volume,
+                 left: .volume, right: .brightness,
                  buttons: [key("Microphone", 46, "⇧⌘"), key("Camera", 31, "⇧⌘"),
                            key("Share Screen", 14, "⇧⌘"), key("Raise Hand", 40, "⇧⌘")]),
     ]
@@ -76,7 +76,7 @@ enum Templates {
     private static let work: [Template] = [
         Template(bundleID: "com.apple.finder", name: "Finder", category: "Work",
                  blurb: "Back and forward, a new folder, Quick Look and Get Info.",
-                 left: .brightness, right: .volume,
+                 left: .volume, right: .brightness,
                  buttons: [.back, .forward, key("New Folder", 45, "⇧⌘"), key("Quick Look", 49),
                            key("Get Info", 34, "⌘")]),
         Template(bundleID: "com.apple.mail", name: "Mail", category: "Work",

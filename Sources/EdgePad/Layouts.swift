@@ -17,11 +17,11 @@ struct Layout: Codable, Identifiable, Equatable {
     var drawsShapes: Bool { !shapes.isEmpty }
 
     static let everything = Layout(name: "Everything", appBundleID: nil,
-                                   left: .brightness, right: .volume,
+                                   left: .volume, right: .brightness,
                                    buttons: [.previousTrack, .playPause, .nextTrack])
 
     static let safari = Layout(name: "Safari", appBundleID: "com.apple.Safari",
-                               left: .brightness, right: .volume,
+                               left: .volume, right: .brightness,
                                buttons: [.back, .reload, .forward])
 }
 

@@ -189,7 +189,7 @@ private struct WelcomeView: View {
             StepIcon(symbol: "command", done: triedIt)
             Text(triedIt ? "That's it" : "Try it now").font(.system(size: 26, weight: .bold))
             Text(triedIt
-                 ? "While the key is down, slide a finger up the right edge of your trackpad to change the volume. Let go of the key when you're done."
+                 ? "While the key is down, slide a finger up the left edge of your trackpad to change the volume. Let go of the key when you're done."
                  : "Hold \(holdKey). \(pictureWhere)")
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)

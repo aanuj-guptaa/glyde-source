@@ -12,12 +12,18 @@ final class Indicator {
         store = engine.store
         panel = NSPanel(contentRect: CGRect(origin: .zero, size: size),
                         styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: true)
-        panel.level = .statusBar
+        // Above full-screen apps and videos too.
+        panel.level = .screenSaver
+        panel.isFloatingPanel = true
+        panel.hidesOnDeactivate = false
         panel.isOpaque = false
         panel.backgroundColor = .clear
         panel.hasShadow = false
         panel.ignoresMouseEvents = true
-        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary]
+        // Follow you to whichever Space is showing, including another app's full-screen Space.
+        // (".canJoinAllSpaces" doesn't reliably reach a full-screen Space once the panel has been
+        // shown on a normal desktop.)
+        panel.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary, .transient, .ignoresCycle]
 
         let host = NSHostingView(rootView: PadView(state: engine.state))
         host.frame = CGRect(origin: .zero, size: size)
@@ -43,6 +49,8 @@ final class Indicator {
         default:
             target = CGPoint(x: frame.midX - size.width / 2, y: frame.minY + 16)
         }
+        // Take it off screen first so it reappears on the Space that's showing now.
+        if panel.isVisible { panel.orderOut(nil) }
         panel.setFrameOrigin(CGPoint(x: target.x, y: target.y - 12))
         panel.alphaValue = 0
         panel.orderFrontRegardless()

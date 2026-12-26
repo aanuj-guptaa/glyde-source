@@ -45,9 +45,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         // Developer preview: `EdgePad --preview` keeps the indicator on screen.
         if CommandLine.arguments.contains("--preview") {
-            engine.state.leftValue = SystemControls.brightness() ?? 0.6
-            engine.state.rightValue = SystemControls.volume() ?? 0.4
-            engine.state.zone = .right
+            engine.state.leftValue = SystemControls.volume() ?? 0.4
+            engine.state.rightValue = SystemControls.brightness() ?? 0.6
+            engine.state.zone = .left
             if CommandLine.arguments.contains("--preview-draw") {
                 // A half-drawn circle in the middle.
                 engine.state.zone = .middle
