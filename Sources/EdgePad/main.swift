@@ -21,6 +21,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
         setUpMenu()
+        Updater.shared.start()
+        if CommandLine.arguments.contains("--check-updates") { Updater.shared.checkNow() }   // for testing
 
         engine.onActiveChanged = { [weak self] on in
             on ? self?.indicator.show() : self?.indicator.hide()

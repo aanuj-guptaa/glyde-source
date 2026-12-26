@@ -37,6 +37,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>LSUIElement</key><true/>
   <key>NSHumanReadableCopyright</key><string>Free for everyone.</string>
   <key>BrandWebsite</key><string>$SITE_URL</string>
+  <key>GlydeUpdatesRepo</key><string>$GITHUB_REPO</string>
   <key>SUFeedURL</key><string>$FEED</string>
   <key>SUPublicEDKey</key><string>$SPARKLE_PUBLIC_KEY</string>
   <key>SUEnableAutomaticChecks</key><true/>
