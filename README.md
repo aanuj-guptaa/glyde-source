@@ -31,7 +31,7 @@ Glyde isn't signed with an Apple developer account yet, so your Mac asks you to 
 2. If your Mac says it can't check Glyde, click **Done**, then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to Glyde. (On macOS 14 you can instead right-click Glyde and choose **Open**.)
 3. The welcome window shows how to allow **Accessibility**, which Glyde needs to keep the pointer still and press keys for you.
 
-**Updating:** download the new version and replace the old one in Applications. Your layouts stay. You'll need to switch Glyde on again in Accessibility after updating.
+**Updating:** Glyde offers new versions itself (see Updates below), or run the install command again. Your layouts stay. You'll need to switch Glyde on again in Accessibility after updating.
 
 ## Privacy
 
