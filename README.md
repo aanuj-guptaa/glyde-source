@@ -2,7 +2,7 @@
 
 <h1 align="center">Glyde</h1>
 
-<p align="center">Hold a key and your MacBook trackpad becomes a control pad.<br>Free, for everyone.</p>
+<p align="center">Hold a key and your MacBook trackpad becomes a control pad.<br>Free and open source, for everyone.</p>
 
 <p align="center"><a href="https://github.com/aanuj-guptaa/glyde/releases/latest/download/Glyde.dmg"><b>Download Glyde for Mac</b></a> · <a href="https://aanuj-guptaa.github.io/glyde/">Website</a></p>
 
@@ -35,7 +35,7 @@ Glyde isn't signed with an Apple developer account yet, so your Mac asks you to 
 
 ## Privacy
 
-Glyde has no account. Touches are read as they happen and never saved. The only thing it does online is ask GitHub whether there's a new version (a few times a day), which you can turn off in Settings → General.
+Glyde has no account and no analytics, and all of its code is here for anyone to check. Touches are read as they happen and never saved. The only thing it does online is ask GitHub whether there's a new version (a few times a day), which you can turn off in Settings → General.
 
 ## Updates
 
@@ -53,3 +53,11 @@ Needs the Xcode Command Line Tools (`xcode-select --install`); Xcode itself isn'
 The app's name, version and IDs are in `config.sh`. The app icon is drawn by `Resources/make-icon.swift`.
 
 Glyde reads the trackpad through macOS's private MultitouchSupport framework, so it can't be on the Mac App Store.
+
+## Contributing
+
+Bug reports, ideas and layouts are welcome: open an issue, or email the address on the [website](https://aanuj-guptaa.github.io/glyde/#feedback). Pull requests are welcome too.
+
+## License
+
+[MIT](LICENSE). You can use, change and share the code freely; keep the copyright notice.
